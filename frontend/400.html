@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff7ed">
+    <title>400 – Bad Request</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: 'Outfit', sans-serif;
+            color: #292524;
+            background: #fff7ed;
+        }
+
+        .error-card {
+            width: 100%;
+            max-width: 520px;
+            padding: 52px 36px;
+            text-align: center;
+            /* background: #ffffff; */
+            /* border: 1px solid #fed7aa;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(124, 45, 18, 0.08); */
+        }
+
+        .error-code {
+            margin-bottom: 12px;
+            font-size: clamp(5rem, 18vw, 8rem);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -6px;
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h1 {
+            margin-bottom: 14px;
+            font-size: clamp(1.7rem, 5vw, 2.2rem);
+            font-weight: 700;
+        }
+
+        p {
+            max-width: 390px;
+            margin: 0 auto 30px;
+            color: #78716c;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .home-link {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+            color: #ffffff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .home-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.22);
+        }
+
+        @media (max-width: 480px) {
+            .error-card {
+                padding: 42px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="error-card">
+        <div class="error-code">400</div>
+        <h1>Bad Request</h1>
+        <p>
+            We couldn't process your request. The link or information
+            you submitted may be invalid. Please check it and try again.
+        </p>
+        <a class="home-link" href="/">Back to Home</a>
+    </main>
+</body>
+</html>
