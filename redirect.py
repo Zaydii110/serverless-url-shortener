@@ -4,7 +4,7 @@ from botocore.exceptions import ClientError
 logger = logging.getLogger()
 logger.setLevel(logging.INFO)
 
-table = boto3.resource("dynamodb").TABLE(os.environ["TABLE_NAME"])
+table = boto3.resource("dynamodb").Table(os.environ["TABLE_NAME"])
 def respond(status, body):
     return{
         "statusCode": status,
@@ -23,8 +23,8 @@ def lambda_handler(event, context):
         response = table.update_item(
             Key={"short_code":code},
             UpdateExpression="ADD click_count :inc",
-            ConditionExpression="attribute_exists(code)",
-            ExpressionAttributeValue = {
+            ConditionExpression="attribute_exists(short_code)",
+            ExpressionAttributeValues = {
                 ":inc":1
             },
             ReturnValues="ALL_NEW"
