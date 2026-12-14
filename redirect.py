@@ -18,38 +18,29 @@ def respond(status, body):
 def lambda_handler(event, context):
 
     code = (event.get("pathParameters") or {}).get("code") or ""
-
-    if not code:
-        return respond(400, {"error":"Missing short code"})
-
     try:
-        response = table.get_item(
-            Key={"short_code":code}
-        )
-        item = response.get("Item")
-
-        if not item:
-            return respond(404, {"error":"Short URL not found"})
-
-        long_url = item["long_url"]
-
-        table.update_item(
+        
+        response = table.update_item(
             Key={"short_code":code},
             UpdateExpression="ADD click_count :inc",
+            ConditionExpression="attribute_exists(code)",
             ExpressionAttributeValue = {
                 ":inc":1
-            }
-        )
-
-        logger.info("Redirect code = %s", code)
-        return {
-            "statusCode":302,
-            "headers":{
-                "Location":long_url,
-                "Cache-control":"no-cache"
             },
-            "body":""
-        }
-    except ClientError:
+            ReturnValues="ALL_NEW"
+        )
+    except ClientError as e:
+        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            logger.info("Short link %s not found.", code)
+            return respond(404, {"error":"Short link not found."})
         logger.exception("DynamoDB Error")
-        return respond(500, {"error":"Internal Server Error"})
+        return respond(500, {"error":"Internal Server Error."})
+    long_url = response["Attributes"]["long_url"]
+    logger.info("Redirecting short code = %s", code)
+    return {
+        "statusCode":302,
+        "headers":{
+            "Location":long_url
+        },
+        "body":""
+    }
