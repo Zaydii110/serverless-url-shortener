@@ -1,17 +1,14 @@
+Writing
 🚀 Zapto — Serverless URL Shortener
-<p align="center">
-  <strong>Long URLs. Short links. Smarter sharing.</strong>
-</p>
-<p align="center">
-  A cloud-powered URL shortening platform built with Python, React and AWS Serverless Services.
-</p>
-<p align="center">
-  🌐 **Live Demo:** https://www.zapto.amplify.app
-</p>
----
+Long URLs. Short links. Smarter sharing. 
+
+A cloud-powered URL shortening platform built with Python, React and AWS Serverless Services. 
+
+🌐 Visit Live Application 
+
 📌 Overview
 Zapto is a serverless URL shortening platform that transforms lengthy URLs into compact, shareable links.
-Beyond simple URL shortening, Zapto uses AWS cloud infrastructure to generate unique short codes, securely store URL mappings, redirect visitors to their original destinations and track link clicks.
+Beyond simple URL shortening, Zapto uses AWS cloud infrastructure to generate unique short codes, store URL mappings, redirect visitors to their original destinations and track link clicks.
 Designed with a serverless architecture, Zapto eliminates the need to manage traditional backend servers while leveraging managed AWS services.
 ✨ Key Features
 URL Shortening: Convert lengthy URLs into compact, shareable links.
@@ -24,14 +21,20 @@ Custom Domain: Serve shortened links through a branded domain.
 Serverless Backend: Run backend logic without managing dedicated servers.
 Scalable Infrastructure: Leverage managed AWS services designed to scale with application demand.
 🛠️ Technology Stack
-Technology	Purpose
-React	Frontend development
-Python	Backend logic
-AWS Lambda	Serverless function execution
-Amazon API Gateway	REST API management
-Amazon DynamoDB	NoSQL database
-AWS Amplify	Frontend hosting
-Custom Domain	Branded URL access
+Technology
+Purpose
+React
+Frontend development
+Python
+Backend logic
+AWS Lambda
+Serverless function execution
+Amazon API Gateway
+REST API management
+Amazon DynamoDB
+NoSQL database
+AWS Amplify
+Frontend hosting
 🏗️ System Architecture
 Zapto follows a serverless architecture where the frontend communicates with backend functions through API Gateway.
 flowchart TD
@@ -48,7 +51,6 @@ flowchart TD
     G --> E
     E --> G
     G --> H[Original Destination]
-
 How It Works
 1. URL Shortening
 The user submits a long URL through the React interface.
@@ -65,12 +67,130 @@ The click counter is incremented.
 The application responds with an HTTP 302 redirect.
 The visitor reaches the original destination.
 🔌 API Endpoints
-Method	Endpoint	Description
-POST	/shorten	Generate a shortened URL
-GET	/{code}	Retrieve the original URL and redirect
+Method
+Endpoint
+Description
+POST
+/shorten
+Generate a shortened URL
+GET
+/{code}
+Retrieve the original URL and redirect
 POST /shorten
 Accepts a URL and generates a unique short link.
 Example request:
+{
+  "url": "https://example.com/products/category/item"
+}
+GET /{code}
+Accepts a short code, retrieves its corresponding original URL and redirects the visitor using HTTP 302.
+Error handling includes:
+400 Bad Request – Invalid URL or request.
+404 Not Found – Short code does not exist.
+500 Internal Server Error – Unexpected server-side error.
+🗄️ Database Design
+Zapto uses Amazon DynamoDB, a fully managed NoSQL database.
+Each shortened URL is stored with its corresponding short code and click count.
+Attribute
+Description
+short_code
+Unique identifier for the shortened URL
+original_url
+Original destination URL
+click_count
+Number of recorded redirects
+The application uses conditional writes to avoid overwriting existing short codes and atomic counter updates to maintain click counts.
+☁️ AWS Services & Their Responsibilities
+Amazon API Gateway
+Exposes REST API endpoints.
+Routes incoming requests to Lambda functions.
+Handles API-level request processing.
+AWS Lambda
+Executes Python backend logic.
+Validates URLs and generates short codes.
+Handles URL retrieval and redirection.
+Amazon DynamoDB
+Stores URL mappings.
+Provides lookup operations.
+Maintains click counters.
+AWS Amplify
+Hosts the React frontend.
+Supports frontend deployment and hosting workflows.
+🔐 Security & Reliability Considerations
+Input validation before URL processing.
+Unique short-code generation using Python's secure random generator.
+Conditional database writes to prevent accidental overwrites.
+Environment-based configuration for database and application settings.
+AWS-managed infrastructure and service-level availability controls.
+⚙️ Configuration
+The backend uses environment variables to keep configuration separate from application code.
+Variable
+Purpose
+TABLE_NAME
+DynamoDB table name
+BASE_URL
+Base domain used to generate shortened URLs
+Prerequisites
+Python 3.x
+Node.js and npm
+AWS Account
+AWS CLI configured with appropriate permissions
+An Amazon DynamoDB table
+AWS Lambda deployment
+API Gateway configuration
+🚀 Deployment Overview
+Create a DynamoDB table for URL mappings.
+Configure the Lambda functions and their environment variables.
+Assign the necessary IAM permissions to Lambda.
+Deploy the backend functions to AWS Lambda.
+Configure API Gateway routes and Lambda integrations.
+Deploy the React frontend using AWS Amplify.
+Configure the custom domain and API connectivity.
+Test URL shortening, redirection and click tracking.
+📊 Performance & Scalability
+Zapto is built using AWS serverless services, allowing the infrastructure to scale according to workload and configured service quotas.
+The application has not yet undergone formal load testing. Therefore, specific throughput, concurrent-user capacity and response-time benchmarks are not claimed.
+🔮 Future Improvements
+QR code generation for shortened URLs.
+Link expiration and automatic deletion.
+Custom alias support.
+Detailed click analytics dashboard.
+Geographic and device-based analytics.
+User authentication and personalized link management.
+Rate limiting and abuse prevention.
+Automated performance and load testing.
+🎯 Project Objectives
+Zapto was developed to gain practical experience with:
+Serverless application architecture.
+REST API development and integration.
+Python backend development.
+NoSQL database operations.
+AWS Lambda and API Gateway.
+Cloud deployment and infrastructure management.
+🌐 Live Application
+https://www.zapto.amplify.app 
+
+👨‍💻 Project Information
+Detail
+Information
+Project
+Zapto – Serverless URL Shortener
+Category
+Cloud Computing / Web Development
+Backend
+Python
+Frontend
+React
+Cloud Platform
+Amazon Web Services
+Frontend Hosting
+AWS Amplify
+Institution
+Techno India Salt Lake
+Built with curiosity. Powered by the cloud. ☁️ 
+
+⭐ If you find this project interesting, consider giving the repository a star! 
+
 {
   "url": "https://example.com/products/category/item"
 }
